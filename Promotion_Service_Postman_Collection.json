@@ -1,0 +1,855 @@
+{
+	"info": {
+		"name": "Promotion Service - Smart Retail Backend",
+		"description": "Postman collection for Promotion Service API endpoints including promotion management, lines, details, and activation controls",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra kết nối",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"health"
+							]
+						},
+						"description": "Check if Promotion Service is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý chương trình khuyến mãi",
+			"item": [
+				{
+					"name": "Tạo chương trình khuyến mãi",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Khuyến mãi mùa hè 2025\",\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-08-31\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers"
+							]
+						},
+						"description": "Create a new promotion header"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật chương trình khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Khuyến mãi mùa hè 2025 (Cập nhật)\",\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-09-30\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1"
+							]
+						},
+						"description": "Update promotion header"
+					},
+					"response": []
+				},
+				{
+					"name": "Kích hoạt chương trình khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1/activate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1",
+								"activate"
+							]
+						},
+						"description": "Activate promotion header"
+					},
+					"response": []
+				},
+				{
+					"name": "Tắt chương trình khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1/deactivate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1",
+								"deactivate"
+							]
+						},
+						"description": "Deactivate promotion header"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa chương trình khuyến mãi",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1"
+							]
+						},
+						"description": "Delete promotion header (soft delete)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chương trình khuyến mãi theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1"
+							]
+						},
+						"description": "Get promotion header by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy tất cả chương trình khuyến mãi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers"
+							]
+						},
+						"description": "Get all promotion headers (active and inactive)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chương trình khuyến mãi đang hoạt động",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/active",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"active"
+							]
+						},
+						"description": "Get all active promotion headers"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chương trình khuyến mãi theo ngày",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/active/date?date=2025-07-15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"active",
+								"date"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2025-07-15"
+								}
+							]
+						},
+						"description": "Get active promotions by specific date"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm chương trình khuyến mãi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/search?name=mùa hè",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "mùa hè"
+								}
+							]
+						},
+						"description": "Search promotion headers by name"
+					},
+					"response": []
+				}
+			],
+			"description": "Promotion header management (CRUD operations and status control)"
+		},
+		{
+			"name": "Quản lý dòng khuyến mãi",
+			"item": [
+				{
+					"name": "Tạo dòng khuyến mãi",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionHeaderId\": 1,\n  \"targetType\": \"PRODUCT\",\n  \"targetId\": 1,\n  \"type\": \"DISCOUNT_PERCENT\",\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-08-31\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines"
+							]
+						},
+						"description": "Create a new promotion line"
+					},
+					"response": []
+				},
+				{
+					"name": "Kích hoạt dòng khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines/1/activate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines",
+								"1",
+								"activate"
+							]
+						},
+						"description": "Activate promotion line"
+					},
+					"response": []
+				},
+				{
+					"name": "Tắt dòng khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines/1/deactivate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines",
+								"1",
+								"deactivate"
+							]
+						},
+						"description": "Deactivate promotion line"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy dòng khuyến mãi theo chương trình (active)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1/lines",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1",
+								"lines"
+							]
+						},
+						"description": "Get active promotion lines by header ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy tất cả dòng khuyến mãi theo chương trình",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/1/lines/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"1",
+								"lines",
+								"all"
+							]
+						},
+						"description": "Get all promotion lines by header ID (active and inactive)"
+					},
+					"response": []
+				}
+			],
+			"description": "Promotion line management and status control"
+		},
+		{
+			"name": "Quản lý chi tiết khuyến mãi",
+			"item": [
+				{
+					"name": "Tạo chi tiết khuyến mãi",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionLineId\": 1,\n  \"discountPercent\": 10.0,\n  \"discountAmount\": 50000,\n  \"conditionQuantity\": 2,\n  \"freeQuantity\": 1,\n  \"minAmount\": 100000,\n  \"maxDiscount\": 100000,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details"
+							]
+						},
+						"description": "Create a new promotion detail"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo chi tiết khuyến mãi giảm giá phần trăm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionLineId\": 1,\n  \"discountPercent\": 15.0,\n  \"conditionQuantity\": 1,\n  \"minAmount\": 200000,\n  \"maxDiscount\": 50000,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details"
+							]
+						},
+						"description": "Create promotion detail with percentage discount"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo chi tiết khuyến mãi mua 2 tặng 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionLineId\": 1,\n  \"conditionQuantity\": 2,\n  \"freeQuantity\": 1,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details"
+							]
+						},
+						"description": "Create promotion detail for buy 2 get 1 free"
+					},
+					"response": []
+				},
+				{
+					"name": "Kích hoạt chi tiết khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details/1/activate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details",
+								"1",
+								"activate"
+							]
+						},
+						"description": "Activate promotion detail"
+					},
+					"response": []
+				},
+				{
+					"name": "Tắt chi tiết khuyến mãi",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details/1/deactivate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details",
+								"1",
+								"deactivate"
+							]
+						},
+						"description": "Deactivate promotion detail"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chi tiết khuyến mãi theo dòng (active)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines/1/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines",
+								"1",
+								"details"
+							]
+						},
+						"description": "Get active promotion details by line ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy tất cả chi tiết khuyến mãi theo dòng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines/1/details/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines",
+								"1",
+								"details",
+								"all"
+							]
+						},
+						"description": "Get all promotion details by line ID (active and inactive)"
+					},
+					"response": []
+				}
+			],
+			"description": "Promotion detail management with various discount types"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo chương trình khuyến mãi - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test Promotion\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers"
+							]
+						},
+						"description": "Test creating promotion header with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo chương trình khuyến mãi - Ngày không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test Promotion\",\n  \"startDate\": \"2025-12-31\",\n  \"endDate\": \"2025-01-01\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers"
+							]
+						},
+						"description": "Test creating promotion with invalid date range (end before start)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chương trình khuyến mãi - ID không tồn tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"999999"
+							]
+						},
+						"description": "Test getting promotion header with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Kích hoạt chương trình khuyến mãi - ID không tồn tại",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/999999/activate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"999999",
+								"activate"
+							]
+						},
+						"description": "Test activating promotion header with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo dòng khuyến mãi - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionHeaderId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/lines",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"lines"
+							]
+						},
+						"description": "Test creating promotion line with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo chi tiết khuyến mãi - Dữ liệu không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"promotionLineId\": 1,\n  \"discountPercent\": -10.0,\n  \"conditionQuantity\": -1,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/promotions/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"details"
+							]
+						},
+						"description": "Test creating promotion detail with invalid data (negative values)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chương trình khuyến mãi theo ngày - Format không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/active/date?date=invalid-date",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"active",
+								"date"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "invalid-date"
+								}
+							]
+						},
+						"description": "Test getting promotions by date with invalid date format"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm chương trình khuyến mãi - Query rỗng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/promotions/headers/search?name=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"promotions",
+								"headers",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": ""
+								}
+							]
+						},
+						"description": "Test searching promotions with empty query"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for error handling and edge cases"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8087",
+			"type": "string"
+		},
+		{
+			"key": "promotion_header_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "promotion_line_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "promotion_detail_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "target_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

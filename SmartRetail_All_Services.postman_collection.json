@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "a7b3a2a1-4d5f-46f8-9345-5b1c9f7b1a11",
+    "name": "SmartRetail - All Services",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Unified collection to test all microservices: auth-service, user-service, customer-service, product-service, inventory-service, promotion-service, order-service, payment-service. Configure variables in the collection or an environment before running."
+  },
+  "variable": [
+    { "key": "host", "value": "localhost" },
+    { "key": "jwt", "value": "", "type": "string" },
+    { "key": "auth_port", "value": "8085" },
+    { "key": "user_port", "value": "8085" },
+    { "key": "customer_port", "value": "8085" },
+    { "key": "product_port", "value": "8085" },
+    { "key": "gateway_port", "value": "8085" },
+    { "key": "inventory_port", "value": "8085" },
+    { "key": "promotion_port", "value": "8085" },
+    { "key": "order_port", "value": "8085" },
+    { "key": "payment_port", "value": "8085" }
+  ],
+  "item": [
+    {
+      "name": "Auth Service (8081)",
+      "item": [
+        {
+          "name": "GET /api/auth/health",
+          "request": { "method": "GET", "url": "http://{{host}}:{{auth_port}}/api/auth/health" }
+        },
+        {
+          "name": "GET /api/auth/test",
+          "request": { "method": "GET", "url": "http://{{host}}:{{auth_port}}/api/auth/test" }
+        },
+        {
+          "name": "GET /api/auth/info",
+          "request": { "method": "GET", "url": "http://{{host}}:{{auth_port}}/api/auth/info" }
+        },
+        {
+          "name": "POST /api/auth/register",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\",\n  \"fullName\": \"Sample User\"\n}" },
+            "url": "http://{{host}}:{{auth_port}}/api/auth/register"
+          }
+        },
+        {
+          "name": "POST /api/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}" },
+            "url": "http://{{host}}:{{auth_port}}/api/auth/login"
+          }
+        },
+        {
+          "name": "POST /api/auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+            "url": "http://{{host}}:{{auth_port}}/api/auth/refresh"
+          }
+        },
+        {
+          "name": "POST /api/auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ],
+            "url": "http://{{host}}:{{auth_port}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Service (8082)",
+      "item": [
+        { "name": "GET /api/users/health", "request": { "method": "GET", "url": "http://{{host}}:{{user_port}}/api/users/health" } },
+        { "name": "GET /api/users/test", "request": { "method": "GET", "url": "http://{{host}}:{{user_port}}/api/users/test" } },
+        { "name": "GET /api/users/info", "request": { "method": "GET", "url": "http://{{host}}:{{user_port}}/api/users/info" } },
+        { "name": "GET /api/users/me", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users/me" } },
+        { "name": "PUT /api/users/me", "request": { "method": "PUT", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" }, { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"New Name\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/me" } },
+        { "name": "PUT /api/users/me/change-password", "request": { "method": "PUT", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" }, { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"oldPassword\": \"Password123!\",\n  \"newPassword\": \"Password123!@#\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/me/change-password" } },
+        { "name": "GET /api/users", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users" } },
+        { "name": "GET /api/users/role/{role}", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users/role/{{role}}" } },
+        { "name": "GET /api/users/{id}", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users/{{id}}" } },
+        { "name": "GET /api/users/manager/{id}", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users/manager/{{id}}" } },
+        { "name": "POST /api/users", "request": { "method": "POST", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" }, { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"new@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"USER\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users" } },
+        { "name": "PUT /api/users/{id}", "request": { "method": "PUT", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" }, { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Updated Name\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/{{id}}" } },
+        { "name": "DELETE /api/users/{id}", "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{user_port}}/api/users/{{id}}" } },
+        { "name": "POST /api/users/forgot-password", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"user@example.com\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/forgot-password" } },
+        { "name": "POST /api/users/reset-password", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"token\": \"otp-or-token\",\n  \"newPassword\": \"Password123!\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/reset-password" } },
+        { "name": "POST /api/users/register", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"reg@example.com\",\n  \"password\": \"Password123!\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/register" } },
+        { "name": "POST /api/users/verify", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"reg@example.com\",\n  \"otp\": \"123456\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/verify" } },
+        { "name": "POST /api/users/activate", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"reg@example.com\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/activate" } },
+        { "name": "POST /api/users/resend-otp", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"email\": \"reg@example.com\"\n}" }, "url": "http://{{host}}:{{user_port}}/api/users/resend-otp" } }
+      ]
+    },
+    {
+      "name": "Customer Service (8083)",
+      "item": [
+        { "name": "GET /api/customer/health", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customer/health" } },
+        { "name": "GET /api/customer/test", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customer/test" } },
+        { "name": "POST /api/customers", "request": { "method": "POST", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" }, { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"phone\": \"0987654321\"\n}" }, "url": "http://{{host}}:{{customer_port}}/api/customers" } },
+        { "name": "POST /api/customers/provision", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"userId\": 1\n}" }, "url": "http://{{host}}:{{customer_port}}/api/customers/provision" } },
+        { "name": "GET /api/customers/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}" } },
+        { "name": "GET /api/customers/by-user/{userId}", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customers/by-user/{{userId}}" } },
+        { "name": "GET /api/customers/me", "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{jwt}}" } ], "url": "http://{{host}}:{{customer_port}}/api/customers/me" } },
+        { "name": "GET /api/customers", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customers" } },
+        { "name": "PUT /api/customers/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated\"\n}" }, "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}" } },
+        { "name": "DELETE /api/customers/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}" } },
+        { "name": "GET /api/customers/{id}/points", "request": { "method": "GET", "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}/points" } },
+        { "name": "PUT /api/customers/{id}/points/increase", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"points\": 10\n}" }, "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}/points/increase" } },
+        { "name": "PUT /api/customers/{id}/points/decrease", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"points\": 5\n}" }, "url": "http://{{host}}:{{customer_port}}/api/customers/{{id}}/points/decrease" } }
+      ]
+    },
+    {
+      "name": "Product Service (8084)",
+      "item": [
+        { "name": "GET /api/product/health", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/product/health" } },
+        { "name": "GET /api/product/test", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/product/test" } },
+        { "name": "GET /api/products", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products" } },
+        { "name": "POST /api/products", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sample Product\",\n  \"code\": \"P001\"\n}" }, "url": "http://{{host}}:{{product_port}}/api/products" } },
+        { "name": "POST /api/products/with-image", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{product_port}}/api/products/with-image" } },
+        { "name": "GET /api/products/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{id}}" } },
+        { "name": "GET /api/products/by-code/{code}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/by-code/{{code}}" } },
+        { "name": "POST /api/products/units/{productUnitId}/barcodes", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"barcode\": \"123456789\"\n}" }, "url": "http://{{host}}:{{product_port}}/api/products/units/{{productUnitId}}/barcodes" } },
+        { "name": "DELETE /api/products/barcodes/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/products/barcodes/{{id}}" } },
+        { "name": "PUT /api/products/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Product\"\n}" }, "url": "http://{{host}}:{{product_port}}/api/products/{{id}}" } },
+        { "name": "PUT /api/products/{id}/image", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{product_port}}/api/products/{{id}}/image" } },
+        { "name": "DELETE /api/products/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/products/{{id}}" } },
+        { "name": "GET /api/products/search?query=\u003cquery\u003e", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/search?query=test" } },
+        { "name": "GET /api/products/category/{categoryId}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/category/{{categoryId}}" } },
+        { "name": "GET /api/products/warehouse/{warehouseId}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/warehouse/{{warehouseId}}" } },
+        { "name": "Product Units - POST /api/products/{productId}/units", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Unit\",\n  \"ratio\": 1\n}" }, "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/units" } },
+        { "name": "Product Units - GET /api/products/{productId}/units", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/units" } },
+        { "name": "Product Units - GET /api/products/{productId}/units/{unitId}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/units/{{unitId}}" } },
+        { "name": "Product Units - PUT /api/products/{productId}/units/{unitId}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/units/{{unitId}}" } },
+        { "name": "Product Units - DELETE /api/products/{productId}/units/{unitId}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/units/{{unitId}}" } },
+        { "name": "Prices - POST /api/products/{productId}/prices", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"unitPrice\": 10000\n}" }, "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices" } },
+        { "name": "Prices - GET /api/products/{productId}/prices", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices" } },
+        { "name": "Prices - GET /api/products/{productId}/prices/current", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices/current" } },
+        { "name": "Prices - PUT /api/products/{productId}/prices/{priceId}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"unitPrice\": 12000\n}" }, "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices/{{priceId}}" } },
+        { "name": "Prices - DELETE /api/products/{productId}/prices/{priceId}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices/{{priceId}}" } },
+        { "name": "Prices - GET /api/products/{productId}/prices/units/{unitId}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/products/{{productId}}/prices/units/{{unitId}}" } },
+        { "name": "UOMs - POST /api/uoms", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Piece\"\n}" }, "url": "http://{{host}}:{{product_port}}/api/uoms" } },
+        { "name": "UOMs - GET /api/uoms", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/uoms" } },
+        { "name": "UOMs - GET /api/uoms/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/uoms/{{id}}" } },
+        { "name": "UOMs - PUT /api/uoms/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{product_port}}/api/uoms/{{id}}" } },
+        { "name": "UOMs - DELETE /api/uoms/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/uoms/{{id}}" } },
+        { "name": "Categories - POST /api/categories", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Beverages\"\n}" }, "url": "http://{{host}}:{{product_port}}/api/categories" } },
+        { "name": "Categories - GET /api/categories", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/categories" } },
+        { "name": "Categories - GET /api/categories/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/categories/{{id}}" } },
+        { "name": "Categories - PUT /api/categories/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{product_port}}/api/categories/{{id}}" } },
+        { "name": "Categories - DELETE /api/categories/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/categories/{{id}}" } },
+        { "name": "Images - POST /api/images/upload", "request": { "method": "POST", "url": "http://{{host}}:{{product_port}}/api/images/upload" } },
+        { "name": "Images - POST /api/images/products/{productId}/upload", "request": { "method": "POST", "url": "http://{{host}}:{{product_port}}/api/images/products/{{productId}}/upload" } },
+        { "name": "Images - DELETE /api/images/{imagePath}", "request": { "method": "DELETE", "url": "http://{{host}}:{{product_port}}/api/images/{{imagePath}}" } },
+        { "name": "Images - GET /api/images/{imagePath}", "request": { "method": "GET", "url": "http://{{host}}:{{product_port}}/api/images/{{imagePath}}" } },
+        { "name": "Images - POST /api/images/upload/multiple", "request": { "method": "POST", "url": "http://{{host}}:{{product_port}}/api/images/upload/multiple" } }
+      ]
+    },
+    {
+      "name": "Inventory Service (8086)",
+      "item": [
+        { "name": "GET /health", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/health" } },
+        { "name": "GET /health/ready", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/health/ready" } },
+        { "name": "POST /api/inventory/inbound/import", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound/import" } },
+        { "name": "GET /api/inventory/inbound/sample.xlsx", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound/sample.xlsx" } },
+        { "name": "POST /api/inventory/transactions", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/inventory/transactions" } },
+        { "name": "GET /api/inventory/transactions", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transactions" } },
+        { "name": "GET /api/inventory/transactions/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transactions/{{id}}" } },
+        { "name": "PUT /api/inventory/transactions/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/inventory/transactions/{{id}}" } },
+        { "name": "DELETE /api/inventory/transactions/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transactions/{{id}}" } },
+        { "name": "GET /api/inventory/inbound", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound" } },
+        { "name": "GET /api/inventory/inbound/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound/{{id}}" } },
+        { "name": "POST /api/inventory/inbound/process", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound/process" } },
+        { "name": "POST /api/inventory/inbound/bulk", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/inbound/bulk" } },
+        { "name": "POST /api/inventory/outbound", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/outbound" } },
+        { "name": "GET /api/inventory/outbound", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/outbound" } },
+        { "name": "GET /api/inventory/outbound/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/outbound/{{id}}" } },
+        { "name": "POST /api/inventory/outbound/bulk", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/outbound/bulk" } },
+        { "name": "GET /api/inventory/stock", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stock" } },
+        { "name": "GET /api/inventory/stock/{productUnitId}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stock/{{productUnitId}}" } },
+        { "name": "PUT /api/inventory/stock/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/inventory/stock/{{id}}" } },
+        { "name": "POST /api/inventory/stock/adjust", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/inventory/stock/adjust" } },
+        { "name": "POST /api/inventory/transfer", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transfer" } },
+        { "name": "GET /api/inventory/transfer", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transfer" } },
+        { "name": "GET /api/inventory/transfer/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transfer/{{id}}" } },
+        { "name": "POST /api/inventory/transfer/process", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/transfer/process" } },
+        { "name": "POST /api/inventory/stocktaking", "request": { "method": "POST", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stocktaking" } },
+        { "name": "PUT /api/inventory/stocktaking/{id}/count", "request": { "method": "PUT", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stocktaking/{{id}}/count" } },
+        { "name": "GET /api/inventory/stocktaking/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stocktaking/{{id}}" } },
+        { "name": "PUT /api/inventory/stocktaking/{id}/confirm", "request": { "method": "PUT", "url": "http://{{host}}:{{inventory_port}}/api/inventory/stocktaking/{{id}}/confirm" } },
+        { "name": "Warehouses - POST /api/warehouses", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Main WH\"\n}" }, "url": "http://{{host}}:{{inventory_port}}/api/warehouses" } },
+        { "name": "Warehouses - GET /api/warehouses", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/warehouses" } },
+        { "name": "Warehouses - GET /api/warehouses/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/warehouses/{{id}}" } },
+        { "name": "Warehouses - PUT /api/warehouses/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/warehouses/{{id}}" } },
+        { "name": "Warehouses - DELETE /api/warehouses/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{inventory_port}}/api/warehouses/{{id}}" } },
+        { "name": "Stock Locations - POST /api/stock-locations", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"name\": \"A1\"\n}" }, "url": "http://{{host}}:{{inventory_port}}/api/stock-locations" } },
+        { "name": "Stock Locations - GET /api/stock-locations", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/stock-locations" } },
+        { "name": "Stock Locations - GET /api/stock-locations/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{inventory_port}}/api/stock-locations/{{id}}" } },
+        { "name": "Stock Locations - PUT /api/stock-locations/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{inventory_port}}/api/stock-locations/{{id}}" } },
+        { "name": "Stock Locations - DELETE /api/stock-locations/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{inventory_port}}/api/stock-locations/{{id}}" } }
+      ]
+    },
+    {
+      "name": "Promotion Service (8087)",
+      "item": [
+        { "name": "GET /actuator/health", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/actuator/health" } },
+        { "name": "GET /api/promotions/health", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/health" } },
+        { "name": "POST /api/promotions/headers", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers" } },
+        { "name": "PUT /api/promotions/headers/{id}", "request": { "method": "PUT", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{id}}" } },
+        { "name": "PUT /api/promotions/headers/{id}/activate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{id}}/activate" } },
+        { "name": "PUT /api/promotions/headers/{id}/deactivate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{id}}/deactivate" } },
+        { "name": "DELETE /api/promotions/headers/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{id}}" } },
+        { "name": "GET /api/promotions/headers/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{id}}" } },
+        { "name": "GET /api/promotions/headers/active", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/active" } },
+        { "name": "GET /api/promotions/headers", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers" } },
+        { "name": "GET /api/promotions/headers/active/date", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/active/date" } },
+        { "name": "GET /api/promotions/headers/search", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/search" } },
+        { "name": "POST /api/promotions/lines", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/lines" } },
+        { "name": "PUT /api/promotions/lines/{id}/activate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/lines/{{id}}/activate" } },
+        { "name": "PUT /api/promotions/lines/{id}/deactivate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/lines/{{id}}/deactivate" } },
+        { "name": "GET /api/promotions/headers/{headerId}/lines", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{headerId}}/lines" } },
+        { "name": "GET /api/promotions/headers/{headerId}/lines/all", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/headers/{{headerId}}/lines/all" } },
+        { "name": "POST /api/promotions/details", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/details" } },
+        { "name": "PUT /api/promotions/details/{id}/activate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/details/{{id}}/activate" } },
+        { "name": "PUT /api/promotions/details/{id}/deactivate", "request": { "method": "PUT", "url": "http://{{host}}:{{promotion_port}}/api/promotions/details/{{id}}/deactivate" } },
+        { "name": "GET /api/promotions/lines/{lineId}/details", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/lines/{{lineId}}/details" } },
+        { "name": "GET /api/promotions/lines/{lineId}/details/all", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/lines/{{lineId}}/details/all" } },
+        { "name": "POST /api/promotions/calculation/bill", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/calculation/bill" } },
+        { "name": "POST /api/promotions/calculation/order", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/calculation/order" } },
+        { "name": "POST /api/promotions/calculation/product", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{promotion_port}}/api/promotions/calculation/product" } },
+        { "name": "GET /api/promotions/calculation/check/{productId}", "request": { "method": "GET", "url": "http://{{host}}:{{promotion_port}}/api/promotions/calculation/check/{{productId}}" } }
+      ]
+    },
+    {
+      "name": "Order Service (8088)",
+      "item": [
+        { "name": "GET /api/health", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/health" } },
+        { "name": "POST /api/orders", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"customerId\": 1,\n  \"items\": []\n}" }, "url": "http://{{host}}:{{order_port}}/api/orders" } },
+        { "name": "GET /api/orders", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/orders" } },
+        { "name": "GET /api/orders/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}" } },
+        { "name": "DELETE /api/orders/{id}", "request": { "method": "DELETE", "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}" } },
+        { "name": "GET /api/orders/{id}/details", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}/details" } },
+        { "name": "POST /api/orders/{id}/details", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1\n}" }, "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}/details" } },
+        { "name": "DELETE /api/orders/{id}/details/{detailId}", "request": { "method": "DELETE", "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}/details/{{detailId}}" } },
+        { "name": "GET /api/orders/{id}/payment-status", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/orders/{{id}}/payment-status" } },
+        { "name": "Returns - POST /api/returns", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{order_port}}/api/returns" } },
+        { "name": "Returns - GET /api/returns", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/returns" } },
+        { "name": "Returns - GET /api/returns/{id}", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/returns/{{id}}" } },
+        { "name": "Returns - PUT /api/returns/{id}/approve", "request": { "method": "PUT", "url": "http://{{host}}:{{order_port}}/api/returns/{{id}}/approve" } },
+        { "name": "Returns - PUT /api/returns/{id}/reject", "request": { "method": "PUT", "url": "http://{{host}}:{{order_port}}/api/returns/{{id}}/reject" } },
+        { "name": "Returns - PUT /api/returns/{id}/complete", "request": { "method": "PUT", "url": "http://{{host}}:{{order_port}}/api/returns/{{id}}/complete" } },
+        { "name": "Returns - GET /api/returns/health", "request": { "method": "GET", "url": "http://{{host}}:{{order_port}}/api/returns/health" } }
+      ]
+    },
+    {
+      "name": "Payment Service (8090)",
+      "item": [
+        { "name": "GET /api/payments/health", "request": { "method": "GET", "url": "http://{{host}}:{{payment_port}}/api/payments/health" } },
+        { "name": "POST /api/payments/sepay/intent", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"orderId\": 1,\n  \"amount\": 10000\n}" }, "url": "http://{{host}}:{{payment_port}}/api/payments/sepay/intent" } },
+        { "name": "POST /api/payments/sepay/webhook", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{ }" }, "url": "http://{{host}}:{{payment_port}}/api/payments/sepay/webhook" } },
+        { "name": "GET /api/payments/sepay/transactions", "request": { "method": "GET", "url": "http://{{host}}:{{payment_port}}/api/payments/sepay/transactions" } },
+        { "name": "GET /api/payments/sepay/match", "request": { "method": "GET", "url": "http://{{host}}:{{payment_port}}/api/payments/sepay/match" } },
+        { "name": "GET /api/payments/status/{orderId}", "request": { "method": "GET", "url": "http://{{host}}:{{payment_port}}/api/payments/status/{{orderId}}" } }
+      ]
+    }
+  ]
+}
+
+

@@ -1,0 +1,822 @@
+{
+	"info": {
+		"name": "Order Service - Smart Retail Backend",
+		"description": "Postman collection for Order Service API endpoints including order management, order details, status updates, and payment integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra kết nối",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"health"
+							]
+						},
+						"description": "Check if Order Service is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý đơn hàng",
+			"item": [
+				{
+					"name": "Tạo đơn hàng mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderDetails\": [\n    {\n      \"productUnitId\": 1,\n      \"quantity\": 2,\n      \"unitPrice\": 150000\n    },\n    {\n      \"productUnitId\": 2,\n      \"quantity\": 1,\n      \"unitPrice\": 200000\n    }\n  ],\n  \"promotionAppliedId\": 1,\n  \"paymentMethod\": \"COD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Create a new order with order details"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo đơn hàng với thanh toán chuyển khoản",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderDetails\": [\n    {\n      \"productUnitId\": 1,\n      \"quantity\": 3,\n      \"unitPrice\": 150000\n    }\n  ],\n  \"paymentMethod\": \"BANK_TRANSFER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Create order with bank transfer payment method"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách đơn hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders?page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get paginated list of all orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn hàng theo khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders?customerId=1&page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "1"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get orders by customer ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn hàng theo trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders?status=PENDING&page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "PENDING"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get orders by status (PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy chi tiết đơn hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1"
+							]
+						},
+						"description": "Get order details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật trạng thái đơn hàng",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"CONFIRMED\",\n  \"note\": \"Đơn hàng đã được xác nhận\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"status"
+							]
+						},
+						"description": "Update order status"
+					},
+					"response": []
+				},
+				{
+					"name": "Hủy đơn hàng",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1"
+							]
+						},
+						"description": "Cancel order"
+					},
+					"response": []
+				}
+			],
+			"description": "Order management (CRUD operations and status updates)"
+		},
+		{
+			"name": "Quản lý chi tiết đơn hàng",
+			"item": [
+				{
+					"name": "Lấy danh sách sản phẩm trong đơn hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"details"
+							]
+						},
+						"description": "Get order details (products in order)"
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm sản phẩm vào đơn hàng",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 3,\n  \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"details"
+							]
+						},
+						"description": "Add product to existing order"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật số lượng sản phẩm",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/details/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"details",
+								"1"
+							]
+						},
+						"description": "Update product quantity in order"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa sản phẩm khỏi đơn hàng",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/details/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"details",
+								"1"
+							]
+						},
+						"description": "Remove product from order"
+					},
+					"response": []
+				}
+			],
+			"description": "Order detail management (products in orders)"
+		},
+		{
+			"name": "Quản lý thanh toán",
+			"item": [
+				{
+					"name": "Cập nhật trạng thái thanh toán",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentStatus\": \"PAID\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/payment-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"payment-status"
+							]
+						},
+						"description": "Update payment status (called by payment service)"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy trạng thái thanh toán",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/payment-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"payment-status"
+							]
+						},
+						"description": "Get payment status for order"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật trạng thái thanh toán - PENDING",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentStatus\": \"PENDING\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/payment-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"payment-status"
+							]
+						},
+						"description": "Update payment status to PENDING"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật trạng thái thanh toán - FAILED",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentStatus\": \"FAILED\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/payment-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"payment-status"
+							]
+						},
+						"description": "Update payment status to FAILED"
+					},
+					"response": []
+				}
+			],
+			"description": "Payment status management and integration"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo đơn hàng - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderDetails\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Test creating order with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo đơn hàng - Số lượng không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderDetails\": [\n    {\n      \"productUnitId\": 1,\n      \"quantity\": -1,\n      \"unitPrice\": 150000\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Test creating order with invalid quantity"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn hàng - ID không tồn tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"999999"
+							]
+						},
+						"description": "Test getting order with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật trạng thái - Trạng thái không hợp lệ",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"INVALID_STATUS\",\n  \"note\": \"Test invalid status\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"status"
+							]
+						},
+						"description": "Test updating order with invalid status"
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm sản phẩm - Đơn hàng không tồn tại",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/999999/details",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"999999",
+								"details"
+							]
+						},
+						"description": "Test adding product to non-existent order"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật số lượng - Số lượng âm",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": -5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/details/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"details",
+								"1"
+							]
+						},
+						"description": "Test updating quantity with negative value"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật thanh toán - Trạng thái không hợp lệ",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentStatus\": \"INVALID_STATUS\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/orders/1/payment-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"payment-status"
+							]
+						},
+						"description": "Test updating payment status with invalid value"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn hàng theo trạng thái - Trạng thái không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/orders?status=INVALID&page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "INVALID"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Test getting orders with invalid status"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for error handling and edge cases"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8088",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+			"type": "string"
+		},
+		{
+			"key": "order_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "customer_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "product_unit_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "order_detail_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

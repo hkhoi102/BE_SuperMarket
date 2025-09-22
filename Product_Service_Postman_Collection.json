@@ -1,0 +1,1463 @@
+{
+	"info": {
+		"_postman_id": "product-service-collection",
+		"name": "Product Service - Smart Retail Backend",
+		"description": "Postman collection for Product Service API endpoints including products, categories, units, images, and pricing management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra sức khỏe",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"health"
+							]
+						},
+						"description": "Check if Product Service is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"test"
+							]
+						},
+						"description": "Test endpoint that returns current timestamp"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý sản phẩm",
+			"item": [
+				{
+					"name": "Tạo sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"iPhone 15 Pro\",\n    \"description\": \"Latest iPhone with advanced features\",\n    \"categoryId\": 1,\n    \"expirationDate\": \"2025-12-31\",\n    \"defaultUnitId\": 1,\n    \"barcodes\": [\n        {\n            \"code\": \"1234567890123\",\n            \"type\": \"EAN13\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "Create a new product"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo sản phẩm với ảnh",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Samsung Galaxy S24",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Latest Samsung flagship phone",
+									"type": "text"
+								},
+								{
+									"key": "categoryId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "expirationDate",
+									"value": "2025-12-31",
+									"type": "text"
+								},
+								{
+									"key": "defaultUnitId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/with-image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"with-image"
+							]
+						},
+						"description": "Create a new product with image upload"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách sản phẩm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products?page=0&size=10&name=&categoryId=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Page number"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Page size"
+								},
+								{
+									"key": "name",
+									"value": "",
+									"description": "Filter by product name"
+								},
+								{
+									"key": "categoryId",
+									"value": "",
+									"description": "Filter by category ID"
+								}
+							]
+						},
+						"description": "Get all products with pagination and filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy sản phẩm theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Get product details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy sản phẩm theo mã vạch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/by-code/1234567890123",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"by-code",
+								"1234567890123"
+							]
+						},
+						"description": "Lookup product by barcode/QR code"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm sản phẩm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/search?q=iPhone",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "iPhone",
+									"description": "Search query"
+								}
+							]
+						},
+						"description": "Search products by name"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy sản phẩm theo danh mục",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/category/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"category",
+								"1"
+							]
+						},
+						"description": "Get products by category ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy sản phẩm theo kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/warehouse/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"warehouse",
+								"1"
+							]
+						},
+						"description": "Get products available in a specific warehouse"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật sản phẩm",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"iPhone 15 Pro Max\",\n    \"description\": \"Updated description for iPhone 15 Pro Max\",\n    \"categoryId\": 1,\n    \"expirationDate\": \"2025-12-31\",\n    \"defaultUnitId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Update product information"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật ảnh sản phẩm",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"image"
+							]
+						},
+						"description": "Update product image"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa sản phẩm",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Delete product (soft delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Product CRUD operations and search functionality"
+		},
+		{
+			"name": "Quản lý mã vạch",
+			"item": [
+				{
+					"name": "Tìm sản phẩm theo mã vạch EAN13",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/by-code/8934567890123",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"by-code",
+								"8934567890123"
+							]
+						},
+						"description": "Lookup product by EAN13 barcode"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm sản phẩm theo QR Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/by-code/https%3A//qr.example.com/product-123",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"by-code",
+								"https://qr.example.com/product-123"
+							]
+						},
+						"description": "Lookup product by QR code"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm sản phẩm theo mã vạch UPC",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/by-code/123456789012",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"by-code",
+								"123456789012"
+							]
+						},
+						"description": "Lookup product by UPC barcode"
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm mã vạch EAN13 cho đơn vị sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"8934567890123\",\n    \"type\": \"EAN13\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/units/1/barcodes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"units",
+								"1",
+								"barcodes"
+							]
+						},
+						"description": "Add EAN13 barcode to a product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm QR Code cho đơn vị sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"https://qr.example.com/product-123\",\n    \"type\": \"QR\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/units/1/barcodes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"units",
+								"1",
+								"barcodes"
+							]
+						},
+						"description": "Add QR code to a product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm mã vạch UPC cho đơn vị sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"123456789012\",\n    \"type\": \"UPC\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/units/1/barcodes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"units",
+								"1",
+								"barcodes"
+							]
+						},
+						"description": "Add UPC barcode to a product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa mã vạch theo ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/barcodes/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"barcodes",
+								"1"
+							]
+						},
+						"description": "Delete barcode mapping by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra mã vạch không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/by-code/INVALID_BARCODE",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"by-code",
+								"INVALID_BARCODE"
+							]
+						},
+						"description": "Test lookup with invalid barcode"
+					},
+					"response": []
+				}
+			],
+			"description": "Barcode and QR code management for products - supports EAN13, UPC, and QR codes"
+		},
+		{
+			"name": "Quản lý danh mục",
+			"item": [
+				{
+					"name": "Tạo danh mục",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Electronics\",\n    \"description\": \"Electronic devices and gadgets\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Create a new product category"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách danh mục",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						},
+						"description": "Get all product categories"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh mục theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories",
+								"1"
+							]
+						},
+						"description": "Get category details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật danh mục",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Smart Electronics\",\n    \"description\": \"Updated description for smart electronic devices\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories",
+								"1"
+							]
+						},
+						"description": "Update category information"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa danh mục",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"categories",
+								"1"
+							]
+						},
+						"description": "Delete category (soft delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Product category management"
+		},
+		{
+			"name": "Quản lý đơn vị",
+			"item": [
+				{
+					"name": "Tạo đơn vị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Piece\",\n    \"symbol\": \"pcs\",\n    \"description\": \"Individual pieces\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/uoms",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"uoms"
+							]
+						},
+						"description": "Create a new unit of measurement"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách đơn vị",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/uoms",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"uoms"
+							]
+						},
+						"description": "Get all units of measurement"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn vị theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/uoms/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"uoms",
+								"1"
+							]
+						},
+						"description": "Get unit details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật đơn vị",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Pieces\",\n    \"symbol\": \"pcs\",\n    \"description\": \"Updated description for individual pieces\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/uoms/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"uoms",
+								"1"
+							]
+						},
+						"description": "Update unit information"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa đơn vị",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/uoms/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"uoms",
+								"1"
+							]
+						},
+						"description": "Delete unit (soft delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Unit of measurement management"
+		},
+		{
+			"name": "Quản lý đơn vị sản phẩm",
+			"item": [
+				{
+					"name": "Thêm đơn vị sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"unitId\": 1,\n    \"conversionFactor\": 1.0,\n    \"isDefault\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/units",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"units"
+							]
+						},
+						"description": "Add unit to a product"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách đơn vị sản phẩm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/units",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"units"
+							]
+						},
+						"description": "Get all units for a product"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy đơn vị sản phẩm theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"units",
+								"1"
+							]
+						},
+						"description": "Get specific product unit by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật đơn vị sản phẩm",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"unitId\": 1,\n    \"conversionFactor\": 2.0,\n    \"isDefault\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"units",
+								"1"
+							]
+						},
+						"description": "Update product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa đơn vị sản phẩm",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/units/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"units",
+								"1"
+							]
+						},
+						"description": "Delete product unit"
+					},
+					"response": []
+				}
+			],
+			"description": "Product unit management (units for specific products)"
+		},
+		{
+			"name": "Quản lý hình ảnh",
+			"item": [
+				{
+					"name": "Tải lên hình ảnh",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/images/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"upload"
+							]
+						},
+						"description": "Upload a product image"
+					},
+					"response": []
+				},
+				{
+					"name": "Tải lên hình ảnh sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/images/products/1/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"products",
+								"1",
+								"upload"
+							]
+						},
+						"description": "Upload image for specific product"
+					},
+					"response": []
+				},
+				{
+					"name": "Tải lên nhiều hình ảnh",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "files",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/images/upload/multiple",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"upload",
+								"multiple"
+							]
+						},
+						"description": "Upload multiple images at once"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy thông tin hình ảnh",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/images/2025/01/15/image123.png",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"2025",
+								"01",
+								"15",
+								"image123.png"
+							]
+						},
+						"description": "Get image information by path"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa hình ảnh",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/images/2025/01/15/image123.png",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"2025",
+								"01",
+								"15",
+								"image123.png"
+							]
+						},
+						"description": "Delete image by path"
+					},
+					"response": []
+				}
+			],
+			"description": "Image upload and management for products"
+		},
+		{
+			"name": "Quản lý giá",
+			"item": [
+				{
+					"name": "Thêm giá",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productUnitId\": 1,\n    \"price\": 999.99,\n    \"effectiveDate\": \"2024-01-01T00:00:00\",\n    \"endDate\": \"2024-12-31T23:59:59\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices"
+							]
+						},
+						"description": "Add new price for product"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy lịch sử giá",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices"
+							]
+						},
+						"description": "Get price history for product"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giá hiện tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices/current?productUnitId=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices",
+								"current"
+							],
+							"query": [
+								{
+									"key": "productUnitId",
+									"value": "1",
+									"description": "Product unit ID"
+								}
+							]
+						},
+						"description": "Get current price for product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giá theo đơn vị sản phẩm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices/units/1?productUnitId=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices",
+								"units",
+								"1"
+							],
+							"query": [
+								{
+									"key": "productUnitId",
+									"value": "1",
+									"description": "Product unit ID"
+								}
+							]
+						},
+						"description": "Get prices by product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật giá",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productUnitId\": 1,\n    \"price\": 1099.99,\n    \"effectiveDate\": \"2024-01-01T00:00:00\",\n    \"endDate\": \"2024-12-31T23:59:59\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices",
+								"1"
+							]
+						},
+						"description": "Update price by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa giá",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1",
+								"prices",
+								"1"
+							]
+						},
+						"description": "Delete price by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Price management for products and product units"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo sản phẩm - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test Product\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "Test creating product with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy sản phẩm - ID không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"999999"
+							]
+						},
+						"description": "Test getting product with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm sản phẩm - Query rỗng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/products/search?q=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "",
+									"description": "Empty search query"
+								}
+							]
+						},
+						"description": "Test search with empty query"
+					},
+					"response": []
+				},
+				{
+					"name": "Tải lên hình ảnh - Loại file không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/images/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"images",
+								"upload"
+							]
+						},
+						"description": "Test uploading invalid file type"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for validation and error handling"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8085",
+			"type": "string",
+			"description": "Base URL for API Gateway (recommended) or direct service URL"
+		},
+		{
+			"key": "direct_base_url",
+			"value": "http://localhost:8084",
+			"type": "string",
+			"description": "Direct Product Service URL (bypass API Gateway)"
+		},
+		{
+			"key": "product_id",
+			"value": "1",
+			"type": "string",
+			"description": "Product ID for testing"
+		},
+		{
+			"key": "category_id",
+			"value": "1",
+			"type": "string",
+			"description": "Category ID for testing"
+		},
+		{
+			"key": "unit_id",
+			"value": "1",
+			"type": "string",
+			"description": "Unit ID for testing"
+		},
+		{
+			"key": "product_unit_id",
+			"value": "1",
+			"type": "string",
+			"description": "Product Unit ID for testing"
+		},
+		{
+			"key": "price_id",
+			"value": "1",
+			"type": "string",
+			"description": "Price ID for testing"
+		},
+		{
+			"key": "barcode_ean13",
+			"value": "8934567890123",
+			"type": "string",
+			"description": "Sample EAN13 barcode for testing"
+		},
+		{
+			"key": "barcode_upc",
+			"value": "123456789012",
+			"type": "string",
+			"description": "Sample UPC barcode for testing"
+		},
+		{
+			"key": "qr_code",
+			"value": "https://qr.example.com/product-123",
+			"type": "string",
+			"description": "Sample QR code for testing"
+		}
+	]
+}

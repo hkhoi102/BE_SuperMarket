@@ -1,0 +1,627 @@
+{
+  "info": {
+    "name": "Promotion Service - Smart Retail",
+    "description": "Collection để test tất cả API của Promotion Service thông qua API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8085",
+      "type": "string"
+    },
+    {
+      "key": "apiPath",
+      "value": "/api/promotions",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Promotion Header Management",
+      "item": [
+        {
+          "name": "1. Tạo chương trình khuyến mãi (mặc định inactive)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Khuyến mãi hè – Giảm giá 20%\",\n  \"type\": \"DISCOUNT_PERCENT\",\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-08-31\",\n  \"active\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "2. Tạo chương trình khuyến mãi (mặc định active)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Khuyến mãi Tết – Giảm giá 30%\",\n  \"type\": \"DISCOUNT_PERCENT\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-02-28\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "3. Tạo chương trình khuyến mãi giảm tiền cố định",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Khuyến mãi đơn hàng – Giảm 50,000đ\",\n  \"type\": \"DISCOUNT_AMOUNT\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "4. Tạo chương trình khuyến mãi mua X tặng Y",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Khuyến mãi mua 2 tặng 1\",\n  \"type\": \"BUY_X_GET_Y\",\n  \"startDate\": \"2025-03-01\",\n  \"endDate\": \"2025-05-31\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "5. Lấy tất cả chương trình khuyến mãi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "6. Lấy chương trình khuyến mãi đang hoạt động",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "active"]
+            }
+          }
+        },
+        {
+          "name": "7. Lấy chương trình khuyến mãi theo ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1"]
+            }
+          }
+        },
+        {
+          "name": "8. Lấy chương trình khuyến mãi theo ngày",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/active/date?date=2025-06-15",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "active", "date"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2025-06-15"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "9. Tìm kiếm chương trình khuyến mãi theo tên",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/search?name=hè",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "hè"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. Cập nhật chương trình khuyến mãi",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Khuyến mãi hè – Giảm giá 25% (Đã cập nhật)\",\n  \"type\": \"DISCOUNT_PERCENT\",\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-08-31\",\n  \"active\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1"]
+            }
+          }
+        },
+        {
+          "name": "11. Kích hoạt khuyến mãi",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1", "activate"]
+            }
+          }
+        },
+        {
+          "name": "12. Tắt khuyến mãi",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "13. Xóa chương trình khuyến mãi (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📝 Promotion Line Management",
+      "item": [
+        {
+          "name": "1. Tạo promotion line cho sản phẩm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionHeaderId\": 1,\n  \"targetType\": \"PRODUCT\",\n  \"targetId\": 100,\n  \"startDate\": \"2025-06-01\",\n  \"endDate\": \"2025-08-31\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines"]
+            }
+          }
+        },
+        {
+          "name": "2. Tạo promotion line cho danh mục",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionHeaderId\": 1,\n  \"targetType\": \"CATEGORY\",\n  \"targetId\": 5,\n  \"startDate\": \"2025-06-15\",\n  \"endDate\": \"2025-08-15\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines"]
+            }
+          }
+        },
+        {
+          "name": "3. Tạo promotion line cho khách hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionHeaderId\": 2,\n  \"targetType\": \"CUSTOMER\",\n  \"targetId\": 123,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines"]
+            }
+          }
+        },
+        {
+          "name": "4. Lấy promotion lines của header (chỉ active)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1/lines",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1", "lines"]
+            }
+          }
+        },
+        {
+          "name": "5. Lấy tất cả promotion lines của header",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1/lines/all",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1", "lines", "all"]
+            }
+          }
+        },
+        {
+          "name": "6. Kích hoạt promotion line",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines/1/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines", "1", "activate"]
+            }
+          }
+        },
+        {
+          "name": "7. Tắt promotion line",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines/1/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines", "1", "deactivate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎯 Promotion Detail Management",
+      "item": [
+        {
+          "name": "1. Tạo promotion detail giảm %",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionLineId\": 1,\n  \"discountPercent\": 20.0,\n  \"conditionQuantity\": 2,\n  \"minAmount\": 200000,\n  \"maxDiscount\": 100000,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details"]
+            }
+          }
+        },
+        {
+          "name": "2. Tạo promotion detail giảm tiền cố định",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionLineId\": 2,\n  \"discountAmount\": 50000,\n  \"minAmount\": 500000,\n  \"maxDiscount\": 100000,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details"]
+            }
+          }
+        },
+        {
+          "name": "3. Tạo promotion detail mua X tặng Y",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionLineId\": 3,\n  \"conditionQuantity\": 3,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details"]
+            }
+          }
+        },
+        {
+          "name": "4. Lấy promotion details của line (chỉ active)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines/1/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines", "1", "details"]
+            }
+          }
+        },
+        {
+          "name": "5. Lấy tất cả promotion details của line",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines/1/details/all",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines", "1", "details", "all"]
+            }
+          }
+        },
+        {
+          "name": "6. Kích hoạt promotion detail",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details/1/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details", "1", "activate"]
+            }
+          }
+        },
+        {
+          "name": "7. Tắt promotion detail",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details/1/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details", "1", "deactivate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧮 Promotion Calculation",
+      "item": [
+        {
+          "name": "1. Tính toán khuyến mãi cho đơn hàng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 123,\n  \"products\": [\n    {\n      \"productId\": 100,\n      \"categoryId\": 5,\n      \"quantity\": 3,\n      \"unitPrice\": 50000\n    },\n    {\n      \"productId\": 101,\n      \"categoryId\": 6,\n      \"quantity\": 2,\n      \"unitPrice\": 75000\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/calculation/order",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "calculation", "order"]
+            }
+          }
+        },
+        {
+          "name": "2. Tính toán khuyến mãi cho sản phẩm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 100,\n  \"categoryId\": 5,\n  \"quantity\": 5,\n  \"unitPrice\": 50000,\n  \"customerId\": 123\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/calculation/product",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "calculation", "product"]
+            }
+          }
+        },
+        {
+          "name": "3. Kiểm tra khuyến mãi có sẵn",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/calculation/check/100",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "calculation", "check", "100"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Test Scenarios",
+      "item": [
+        {
+          "name": "Test 1: Tạo khuyến mãi hoàn chỉnh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Khuyến mãi hoàn chỉnh\",\n  \"type\": \"DISCOUNT_PERCENT\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers"]
+            }
+          }
+        },
+        {
+          "name": "Test 2: Tạo promotion line cho test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionHeaderId\": 1,\n  \"targetType\": \"CATEGORY\",\n  \"targetId\": 999,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/lines",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "lines"]
+            }
+          }
+        },
+        {
+          "name": "Test 3: Tạo promotion detail cho test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"promotionLineId\": 1,\n  \"discountPercent\": 15.0,\n  \"minAmount\": 100000,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "details"]
+            }
+          }
+        },
+        {
+          "name": "Test 4: Lấy thông tin hoàn chỉnh",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/headers/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{apiPath}}", "headers", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

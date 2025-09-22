@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Payment Service (SePay Mock)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create SePay Intent",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/api/payments/sepay/intent",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8090",
+          "path": ["api", "payments", "sepay", "intent"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 123,\n  \"amount\": 150000,\n  \"description\": \"Thanh toan don hang #123\",\n  \"bankCode\": \"VCB\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Webhook (simulate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/api/payments/sepay/webhook",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8090",
+          "path": ["api", "payments", "sepay", "webhook"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"evt_123\",\n  \"type\": \"payment.succeeded\",\n  \"data\": {\n    \"referenceId\": \"<paste-referenceId-from-intent>\",\n    \"amount\": 150000,\n    \"currency\": \"VND\",\n    \"description\": \"Thanh toan don hang #123\",\n    \"transactionId\": \"bank_tx_123\",\n    \"bankCode\": \"VCB\",\n    \"accountNumber\": \"9704xxxx\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8090/api/payments/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8090",
+          "path": ["api", "payments", "health"]
+        }
+      }
+    }
+  ]
+}
+
+

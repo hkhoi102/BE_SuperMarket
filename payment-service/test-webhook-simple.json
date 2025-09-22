@@ -1,0 +1,16 @@
+{
+  "id": "evt_test_123",
+  "type": "payment.succeeded",
+  "data": {
+    "referenceId": "SEPAY-REF-test-123",
+    "orderId": 11,
+    "amount": 150000,
+    "currency": "VND",
+    "description": "Thanh toan don hang #11",
+    "transactionId": "bank_tx_123",
+    "bankCode": "VCB",
+    "accountNumber": "035011027",
+    "paidAt": "2025-01-27T10:30:00Z"
+  },
+  "createdAt": "2025-01-27T10:30:00Z"
+}

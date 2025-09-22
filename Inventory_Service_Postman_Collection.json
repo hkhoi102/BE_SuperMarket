@@ -1,0 +1,1004 @@
+{
+	"info": {
+		"name": "Inventory Service - Smart Retail Backend",
+		"description": "Postman collection for Inventory Service API endpoints including inventory management, stock balance, transfers, and stocktaking",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra kết nối",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"health"
+							]
+						},
+						"description": "Check if Inventory Service is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"test"
+							]
+						},
+						"description": "Test endpoint that returns current timestamp"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý giao dịch kho",
+			"item": [
+				{
+					"name": "Tạo giao dịch kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"IMPORT\",\n  \"quantity\": 100,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Nhập kho lô hàng mới\",\n  \"referenceNumber\": \"IMP-2025-001\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions"
+							]
+						},
+						"description": "Create a new inventory transaction"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy danh sách giao dịch kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions?transactionType=IMPORT&warehouseId=1&stockLocationId=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "transactionType",
+									"value": "IMPORT"
+								},
+								{
+									"key": "warehouseId",
+									"value": "1"
+								},
+								{
+									"key": "stockLocationId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Get all inventory transactions with optional filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giao dịch kho theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions",
+								"1"
+							]
+						},
+						"description": "Get inventory transaction details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật giao dịch kho",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"IMPORT\",\n  \"quantity\": 150,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Cập nhật nhập kho lô hàng mới\",\n  \"referenceNumber\": \"IMP-2025-001\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions",
+								"1"
+							]
+						},
+						"description": "Update inventory transaction"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa giao dịch kho",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions",
+								"1"
+							]
+						},
+						"description": "Delete inventory transaction"
+					},
+					"response": []
+				}
+			],
+			"description": "Inventory transaction management (CRUD operations)"
+		},
+		{
+			"name": "Quản lý nhập kho",
+			"item": [
+				{
+					"name": "Tải file mẫu Excel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/sample.xlsx",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"sample.xlsx"
+							]
+						},
+						"description": "Download sample Excel file for inbound inventory import"
+					},
+					"response": []
+				},
+				{
+					"name": "Import file nhập kho",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "warehouseId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "stockLocationId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "referenceNumber",
+									"value": "IMP-2025-001",
+									"type": "text"
+								},
+								{
+									"key": "note",
+									"value": "Import từ file Excel",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/import",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"import"
+							]
+						},
+						"description": "Import inventory data from Excel/CSV file"
+					},
+					"response": []
+				},
+				{
+					"name": "Danh sách phiếu nhập kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound"
+							]
+						},
+						"description": "Get all inbound inventory transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Chi tiết phiếu nhập kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"1"
+							]
+						},
+						"description": "Get inbound inventory transaction details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xử lý nhập kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"IMPORT\",\n  \"quantity\": 200,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Nhập kho sản phẩm mới\",\n  \"referenceNumber\": \"IMP-2025-002\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/process",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"process"
+							]
+						},
+						"description": "Process inbound inventory transaction"
+					},
+					"response": []
+				},
+				{
+					"name": "Nhập kho nhiều sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"transactionType\": \"IMPORT\",\n    \"quantity\": 100,\n    \"transactionDate\": \"2025-01-15T10:00:00\",\n    \"note\": \"Nhập kho sản phẩm A\",\n    \"referenceNumber\": \"IMP-2025-003\",\n    \"productUnitId\": 1,\n    \"stockLocationId\": 1,\n    \"warehouseId\": 1\n  },\n  {\n    \"transactionType\": \"IMPORT\",\n    \"quantity\": 50,\n    \"transactionDate\": \"2025-01-15T10:00:00\",\n    \"note\": \"Nhập kho sản phẩm B\",\n    \"referenceNumber\": \"IMP-2025-004\",\n    \"productUnitId\": 2,\n    \"stockLocationId\": 1,\n    \"warehouseId\": 1\n  }\n]"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/bulk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"bulk"
+							]
+						},
+						"description": "Process multiple inbound inventory transactions at once"
+					},
+					"response": []
+				}
+			],
+			"description": "Inbound inventory management (import, process, bulk operations)"
+		},
+		{
+			"name": "Quản lý xuất kho",
+			"item": [
+				{
+					"name": "Tạo phiếu xuất kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"EXPORT\",\n  \"quantity\": 50,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Xuất kho bán hàng\",\n  \"referenceNumber\": \"EXP-2025-001\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/outbound",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"outbound"
+							]
+						},
+						"description": "Create outbound inventory transaction"
+					},
+					"response": []
+				},
+				{
+					"name": "Danh sách phiếu xuất kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/outbound",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"outbound"
+							]
+						},
+						"description": "Get all outbound inventory transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Chi tiết phiếu xuất kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/outbound/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"outbound",
+								"1"
+							]
+						},
+						"description": "Get outbound inventory transaction details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xuất kho nhiều sản phẩm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"transactionType\": \"EXPORT\",\n    \"quantity\": 30,\n    \"transactionDate\": \"2025-01-15T10:00:00\",\n    \"note\": \"Xuất kho sản phẩm A\",\n    \"referenceNumber\": \"EXP-2025-002\",\n    \"productUnitId\": 1,\n    \"stockLocationId\": 1,\n    \"warehouseId\": 1\n  },\n  {\n    \"transactionType\": \"EXPORT\",\n    \"quantity\": 20,\n    \"transactionDate\": \"2025-01-15T10:00:00\",\n    \"note\": \"Xuất kho sản phẩm B\",\n    \"referenceNumber\": \"EXP-2025-003\",\n    \"productUnitId\": 2,\n    \"stockLocationId\": 1,\n    \"warehouseId\": 1\n  }\n]"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/outbound/bulk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"outbound",
+								"bulk"
+							]
+						},
+						"description": "Process multiple outbound inventory transactions at once"
+					},
+					"response": []
+				}
+			],
+			"description": "Outbound inventory management (export, bulk operations)"
+		},
+		{
+			"name": "Quản lý tồn kho",
+			"item": [
+				{
+					"name": "Lấy danh sách tồn kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stock?productUnitId=1&warehouseId=1&stockLocationId=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stock"
+							],
+							"query": [
+								{
+									"key": "productUnitId",
+									"value": "1"
+								},
+								{
+									"key": "warehouseId",
+									"value": "1"
+								},
+								{
+									"key": "stockLocationId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Get stock balance with optional filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy tồn kho theo sản phẩm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stock/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stock",
+								"1"
+							]
+						},
+						"description": "Get stock balance for specific product unit"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật tồn kho thủ công",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1,\n  \"quantity\": 500,\n  \"reservedQuantity\": 50,\n  \"availableQuantity\": 450\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stock/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stock",
+								"1"
+							]
+						},
+						"description": "Manually update stock balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Điều chỉnh tồn kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"warehouseId\": 1,\n  \"stockLocationId\": 1,\n  \"newQuantity\": 600,\n  \"reason\": \"Điều chỉnh do kiểm kê\",\n  \"referenceNumber\": \"ADJ-2025-001\",\n  \"note\": \"Tăng tồn kho sau kiểm kê\",\n  \"adjustmentDate\": \"2025-01-15T10:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stock/adjust",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stock",
+								"adjust"
+							]
+						},
+						"description": "Adjust stock balance"
+					},
+					"response": []
+				}
+			],
+			"description": "Stock balance management and adjustments"
+		},
+		{
+			"name": "Quản lý chuyển kho",
+			"item": [
+				{
+					"name": "Tạo phiếu chuyển kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"TRANSFER\",\n  \"quantity\": 100,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Chuyển kho từ kho A sang kho B\",\n  \"referenceNumber\": \"TRF-2025-001\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transfer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transfer"
+							]
+						},
+						"description": "Create stock transfer transaction"
+					},
+					"response": []
+				},
+				{
+					"name": "Danh sách phiếu chuyển kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transfer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transfer"
+							]
+						},
+						"description": "Get all stock transfer transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Chi tiết phiếu chuyển kho",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transfer/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transfer",
+								"1"
+							]
+						},
+						"description": "Get stock transfer transaction details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xử lý chuyển kho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"sourceWarehouseId\": 1,\n  \"sourceStockLocationId\": 1,\n  \"destinationWarehouseId\": 2,\n  \"destinationStockLocationId\": 2,\n  \"quantity\": 50,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"referenceNumber\": \"TRF-2025-002\",\n  \"note\": \"Chuyển kho từ kho 1 sang kho 2\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transfer/process",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transfer",
+								"process"
+							]
+						},
+						"description": "Process stock transfer (creates EXPORT + IMPORT transactions)"
+					},
+					"response": []
+				}
+			],
+			"description": "Stock transfer management between warehouses"
+		},
+		{
+			"name": "Quản lý kiểm kê",
+			"item": [
+				{
+					"name": "Tạo phiếu kiểm kê",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"warehouseId\": 1,\n  \"stockLocationId\": 1,\n  \"newQuantity\": 450,\n  \"reason\": \"Kiểm kê định kỳ\",\n  \"referenceNumber\": \"STK-2025-001\",\n  \"note\": \"Kiểm kê sản phẩm A\",\n  \"adjustmentDate\": \"2025-01-15T10:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stocktaking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stocktaking"
+							]
+						},
+						"description": "Create stocktaking preview (shows difference without applying)"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật số lượng kiểm kê",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"warehouseId\": 1,\n  \"stockLocationId\": 1,\n  \"newQuantity\": 480,\n  \"reason\": \"Cập nhật số lượng thực tế\",\n  \"referenceNumber\": \"STK-2025-001\",\n  \"note\": \"Số lượng thực tế sau kiểm kê\",\n  \"adjustmentDate\": \"2025-01-15T10:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stocktaking/1/count",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stocktaking",
+								"1",
+								"count"
+							]
+						},
+						"description": "Update counted quantity for stocktaking"
+					},
+					"response": []
+				},
+				{
+					"name": "Xem phiếu kiểm kê",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stocktaking/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stocktaking",
+								"1"
+							]
+						},
+						"description": "Get stocktaking details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xác nhận kết quả kiểm kê",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productUnitId\": 1,\n  \"warehouseId\": 1,\n  \"stockLocationId\": 1,\n  \"newQuantity\": 480,\n  \"reason\": \"Xác nhận kết quả kiểm kê\",\n  \"referenceNumber\": \"STK-2025-001\",\n  \"note\": \"Xác nhận số lượng thực tế\",\n  \"adjustmentDate\": \"2025-01-15T10:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/stocktaking/1/confirm",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"stocktaking",
+								"1",
+								"confirm"
+							]
+						},
+						"description": "Confirm stocktaking results and apply adjustments"
+					},
+					"response": []
+				}
+			],
+			"description": "Stocktaking management and inventory counting"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo giao dịch - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"IMPORT\",\n  \"quantity\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions"
+							]
+						},
+						"description": "Test creating transaction with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giao dịch - ID không tồn tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inventory/transactions/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"transactions",
+								"999999"
+							]
+						},
+						"description": "Test getting transaction with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Xuất kho - Số lượng vượt quá tồn",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionType\": \"EXPORT\",\n  \"quantity\": 999999,\n  \"transactionDate\": \"2025-01-15T10:00:00\",\n  \"note\": \"Xuất kho số lượng lớn\",\n  \"referenceNumber\": \"EXP-2025-999\",\n  \"productUnitId\": 1,\n  \"stockLocationId\": 1,\n  \"warehouseId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/outbound",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"outbound"
+							]
+						},
+						"description": "Test outbound with quantity exceeding stock"
+					},
+					"response": []
+				},
+				{
+					"name": "Import file - Loại file không hỗ trợ",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "warehouseId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "stockLocationId",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inventory/inbound/import",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory",
+								"inbound",
+								"import"
+							]
+						},
+						"description": "Test importing unsupported file format"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for error handling and edge cases"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8086",
+			"type": "string"
+		},
+		{
+			"key": "warehouse_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "stock_location_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "product_unit_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "transaction_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "reference_number",
+			"value": "REF-2025-001",
+			"type": "string"
+		}
+	]
+}

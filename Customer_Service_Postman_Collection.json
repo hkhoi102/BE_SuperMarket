@@ -1,0 +1,698 @@
+{
+	"info": {
+		"name": "Customer Service - Smart Retail Backend",
+		"description": "Postman collection for Customer Service API endpoints including customer management, points system, and profile operations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra kết nối",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"health"
+							]
+						},
+						"description": "Check if Customer Service is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý khách hàng",
+			"item": [
+				{
+					"name": "Tạo khách hàng",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"name\": \"Nguyễn Văn A\",\n  \"phone\": \"0123456789\",\n  \"email\": \"nguyenvana@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						},
+						"description": "Create a new customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo khách hàng từ user",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"name\": \"Trần Thị B\",\n  \"email\": \"tranthib@example.com\",\n  \"phone\": \"0987654321\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/provision",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"provision"
+							]
+						},
+						"description": "Provision customer from existing user"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy thông tin khách hàng theo ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1"
+							]
+						},
+						"description": "Get customer details by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy khách hàng theo User ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/by-user/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"by-user",
+								"1"
+							]
+						},
+						"description": "Get customer by user ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Danh sách khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers?q=&page=0&size=10&sort=id,asc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": ""
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "id,asc"
+								}
+							]
+						},
+						"description": "Get paginated list of customers with optional search"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm khách hàng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers?q=Nguyễn&page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Nguyễn"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Search customers by name, email, or phone"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật thông tin khách hàng",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Nguyễn Văn A (Updated)\",\n  \"phone\": \"0123456789\",\n  \"email\": \"nguyenvana.updated@example.com\",\n  \"address\": \"123 Đường ABC, Quận 1, TP.HCM\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1"
+							]
+						},
+						"description": "Update customer information"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật địa chỉ khách hàng",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\": \"456 Đường XYZ, Quận 2, TP.HCM\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/address",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"address"
+							]
+						},
+						"description": "Update customer address only"
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa khách hàng",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1"
+							]
+						},
+						"description": "Delete customer"
+					},
+					"response": []
+				}
+			],
+			"description": "Customer CRUD operations and management"
+		},
+		{
+			"name": "Quản lý điểm thưởng",
+			"item": [
+				{
+					"name": "Lấy điểm thưởng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points"
+							]
+						},
+						"description": "Get customer points balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Tăng điểm thưởng",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/increase?points=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"increase"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "100"
+								}
+							]
+						},
+						"description": "Increase customer points"
+					},
+					"response": []
+				},
+				{
+					"name": "Giảm điểm thưởng",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/decrease?points=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"decrease"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Decrease customer points"
+					},
+					"response": []
+				},
+				{
+					"name": "Tăng điểm thưởng lớn",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/increase?points=500",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"increase"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "500"
+								}
+							]
+						},
+						"description": "Increase customer points by large amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Giảm điểm thưởng lớn",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/decrease?points=200",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"decrease"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "200"
+								}
+							]
+						},
+						"description": "Decrease customer points by large amount"
+					},
+					"response": []
+				}
+			],
+			"description": "Customer points management system"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo khách hàng - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test Customer\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						},
+						"description": "Test creating customer with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo khách hàng - Email không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"name\": \"Test Customer\",\n  \"phone\": \"0123456789\",\n  \"email\": \"invalid-email\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						},
+						"description": "Test creating customer with invalid email format"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy khách hàng - ID không tồn tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"999999"
+							]
+						},
+						"description": "Test getting customer with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật khách hàng - ID không tồn tại",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Customer\",\n  \"phone\": \"0123456789\",\n  \"email\": \"updated@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/customers/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"999999"
+							]
+						},
+						"description": "Test updating customer with non-existent ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Tăng điểm - Số âm",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/increase?points=-100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"increase"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "-100"
+								}
+							]
+						},
+						"description": "Test increasing points with negative value"
+					},
+					"response": []
+				},
+				{
+					"name": "Giảm điểm - Vượt quá số điểm hiện có",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers/1/points/decrease?points=999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"1",
+								"points",
+								"decrease"
+							],
+							"query": [
+								{
+									"key": "points",
+									"value": "999999"
+								}
+							]
+						},
+						"description": "Test decreasing points with value exceeding current balance"
+					},
+					"response": []
+				},
+				{
+					"name": "Tìm kiếm - Query rỗng",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers?q=&page=0&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": ""
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Test search with empty query"
+					},
+					"response": []
+				},
+				{
+					"name": "Phân trang - Page không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/customers?page=-1&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "-1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Test pagination with invalid page number"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for error handling and edge cases"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8083",
+			"type": "string"
+		},
+		{
+			"key": "customer_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "points_amount",
+			"value": "100",
+			"type": "string"
+		}
+	]
+}

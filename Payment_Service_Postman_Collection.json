@@ -1,0 +1,755 @@
+{
+	"info": {
+		"name": "Payment Service - Smart Retail Backend",
+		"description": "Postman collection for Payment Service API endpoints including SePay integration, payment intents, webhooks, and transaction matching",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Kiểm tra kết nối",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"health"
+							]
+						},
+						"description": "Check if Payment Service is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and service information endpoints"
+		},
+		{
+			"name": "Quản lý thanh toán SePay",
+			"item": [
+				{
+					"name": "Tạo thanh toán chuyển khoản",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 1,\n  \"amount\": 500000,\n  \"description\": \"Thanh toán đơn hàng #1\",\n  \"bankCode\": \"ACB\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"intent"
+							]
+						},
+						"description": "Create bank transfer payment intent"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo thanh toán với số tiền lớn",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 2,\n  \"amount\": 2500000,\n  \"description\": \"Thanh toán đơn hàng #2 - Số tiền lớn\",\n  \"bankCode\": \"VCB\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"intent"
+							]
+						},
+						"description": "Create payment intent with large amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo thanh toán không chỉ định ngân hàng",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 3,\n  \"amount\": 750000,\n  \"description\": \"Thanh toán đơn hàng #3\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"intent"
+							]
+						},
+						"description": "Create payment intent without specifying bank"
+					},
+					"response": []
+				}
+			],
+			"description": "SePay payment intent creation and management"
+		},
+		{
+			"name": "Webhook SePay",
+			"item": [
+				{
+					"name": "Webhook thanh toán thành công",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Signature",
+								"value": "sample-signature"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"webhook_123456\",\n  \"type\": \"payment.succeeded\",\n  \"data\": {\n    \"referenceId\": \"REF_ORDER_1_20250115\",\n    \"orderId\": 1,\n    \"amount\": 500000,\n    \"currency\": \"VND\",\n    \"description\": \"Thanh toán đơn hàng #1\",\n    \"transactionId\": \"TXN_123456789\",\n    \"bankCode\": \"ACB\",\n    \"accountNumber\": \"14439581\",\n    \"paidAt\": \"2025-01-15T10:30:00Z\"\n  },\n  \"signature\": \"sample-signature\",\n  \"createdAt\": \"2025-01-15T10:30:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/webhook",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"webhook"
+							]
+						},
+						"description": "SePay webhook for successful payment"
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook thanh toán thất bại",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Signature",
+								"value": "sample-signature"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"webhook_123457\",\n  \"type\": \"payment.failed\",\n  \"data\": {\n    \"referenceId\": \"REF_ORDER_2_20250115\",\n    \"orderId\": 2,\n    \"amount\": 2500000,\n    \"currency\": \"VND\",\n    \"description\": \"Thanh toán đơn hàng #2\",\n    \"transactionId\": \"TXN_123456790\",\n    \"bankCode\": \"VCB\",\n    \"accountNumber\": \"14439581\",\n    \"paidAt\": null\n  },\n  \"signature\": \"sample-signature\",\n  \"createdAt\": \"2025-01-15T10:35:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/webhook",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"webhook"
+							]
+						},
+						"description": "SePay webhook for failed payment"
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook không có signature",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"webhook_123458\",\n  \"type\": \"payment.succeeded\",\n  \"data\": {\n    \"referenceId\": \"REF_ORDER_3_20250115\",\n    \"orderId\": 3,\n    \"amount\": 750000,\n    \"currency\": \"VND\",\n    \"description\": \"Thanh toán đơn hàng #3\",\n    \"transactionId\": \"TXN_123456791\",\n    \"bankCode\": \"ACB\",\n    \"accountNumber\": \"14439581\",\n    \"paidAt\": \"2025-01-15T10:40:00Z\"\n  },\n  \"createdAt\": \"2025-01-15T10:40:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/webhook",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"webhook"
+							]
+						},
+						"description": "SePay webhook without signature"
+					},
+					"response": []
+				}
+			],
+			"description": "SePay webhook handling for payment events"
+		},
+		{
+			"name": "Quản lý giao dịch SePay",
+			"item": [
+				{
+					"name": "Lấy danh sách giao dịch",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/transactions?limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get latest SePay transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giao dịch theo số tài khoản",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/transactions?limit=10&accountNumber=14439581",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "accountNumber",
+									"value": "14439581"
+								}
+							]
+						},
+						"description": "Get transactions for specific account number"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra giao dịch theo nội dung",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/match?content=ORDER123&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"match"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "ORDER123"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Check if transaction exists matching transfer content"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra giao dịch theo nội dung và số tiền",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/match?content=ORDER456&amount=500000&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"match"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "ORDER456"
+								},
+								{
+									"key": "amount",
+									"value": "500000"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Check transaction matching both content and amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra giao dịch với số tài khoản cụ thể",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/match?content=ORDER789&amount=1000000&limit=20&accountNumber=14439581",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"match"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "ORDER789"
+								},
+								{
+									"key": "amount",
+									"value": "1000000"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "accountNumber",
+									"value": "14439581"
+								}
+							]
+						},
+						"description": "Check transaction with specific account number"
+					},
+					"response": []
+				}
+			],
+			"description": "SePay transaction management and matching"
+		},
+		{
+			"name": "Kiểm tra trạng thái thanh toán",
+			"item": [
+				{
+					"name": "Kiểm tra trạng thái thanh toán",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/status/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"status",
+								"1"
+							]
+						},
+						"description": "Check payment status for order (redirects to Order Service)"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra trạng thái thanh toán - ID không tồn tại",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/status/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"status",
+								"999999"
+							]
+						},
+						"description": "Check payment status for non-existent order"
+					},
+					"response": []
+				}
+			],
+			"description": "Payment status checking and monitoring"
+		},
+		{
+			"name": "Kịch bản kiểm tra",
+			"item": [
+				{
+					"name": "Tạo thanh toán - Thiếu trường bắt buộc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"intent"
+							]
+						},
+						"description": "Test creating payment with missing required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Tạo thanh toán - Số tiền không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 1,\n  \"amount\": -1000,\n  \"description\": \"Test invalid amount\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/intent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"intent"
+							]
+						},
+						"description": "Test creating payment with invalid amount"
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook - Dữ liệu không hợp lệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"webhook_invalid\",\n  \"type\": \"invalid_type\",\n  \"data\": null\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/webhook",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"webhook"
+							]
+						},
+						"description": "Test webhook with invalid data"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giao dịch - Không có API key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/transactions?limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Test getting transactions without API key"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra giao dịch - Nội dung không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/match?content=INVALID_CONTENT&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"match"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "INVALID_CONTENT"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Test matching transaction with invalid content format"
+					},
+					"response": []
+				},
+				{
+					"name": "Kiểm tra giao dịch - Số tiền không hợp lệ",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/match?content=ORDER123&amount=invalid_amount&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"match"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "ORDER123"
+								},
+								{
+									"key": "amount",
+									"value": "invalid_amount"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Test matching transaction with invalid amount format"
+					},
+					"response": []
+				},
+				{
+					"name": "Lấy giao dịch - Limit quá lớn",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Sepay-ApiKey",
+								"value": "{{sepay_api_key}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/sepay/transactions?limit=1000",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"sepay",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "1000"
+								}
+							]
+						},
+						"description": "Test getting transactions with very large limit"
+					},
+					"response": []
+				}
+			],
+			"description": "Test scenarios for error handling and edge cases"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8090",
+			"type": "string"
+		},
+		{
+			"key": "sepay_api_key",
+			"value": "MAWGZC62NEMJFZNESQ9HTGF1YRB38UVBL0HRLRFIH2X0WRJHIYVLPYOXK86OU7YI",
+			"type": "string"
+		},
+		{
+			"key": "order_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "account_number",
+			"value": "14439581",
+			"type": "string"
+		},
+		{
+			"key": "bank_code",
+			"value": "ACB",
+			"type": "string"
+		}
+	]
+}

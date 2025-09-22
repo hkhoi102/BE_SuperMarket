@@ -1,0 +1,161 @@
+{
+	"info": {
+		"_postman_id": "barcode-test-collection",
+		"name": "Product Service - Barcode Integration Test",
+		"description": "Test collection cho tính năng barcode/QR code trong Product Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Tạo sản phẩm với barcode",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Coca Cola\",\n  \"description\": \"Nước ngọt Coca Cola 330ml\",\n  \"imageUrl\": \"https://example.com/coca-cola.jpg\",\n  \"expirationDate\": \"2025-12-31\",\n  \"categoryId\": 1,\n  \"initialPrice\": 15000,\n  \"defaultUnitId\": 1,\n  \"barcodes\": [\n    {\n      \"code\": \"8934567890123\",\n      \"type\": \"EAN13\"\n    },\n    {\n      \"code\": \"https://qr.example.com/coca-cola-123\",\n      \"type\": \"QR\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "Tạo sản phẩm mới với barcode EAN13 và QR code"
+			}
+		},
+		{
+			"name": "2. Tìm sản phẩm theo barcode EAN13",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/products/by-code/8934567890123",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"by-code",
+						"8934567890123"
+					]
+				},
+				"description": "Quét barcode EAN13 để lấy thông tin sản phẩm"
+			}
+		},
+		{
+			"name": "3. Tìm sản phẩm theo QR code",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/products/by-code/https%3A//qr.example.com/coca-cola-123",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"by-code",
+						"https://qr.example.com/coca-cola-123"
+					]
+				},
+				"description": "Quét QR code để lấy thông tin sản phẩm"
+			}
+		},
+		{
+			"name": "4. Thêm barcode mới cho ProductUnit",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"code\": \"8934567890124\",\n  \"type\": \"EAN13\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/products/units/1/barcodes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"units",
+						"1",
+						"barcodes"
+					]
+				},
+				"description": "Thêm barcode mới cho ProductUnit có ID = 1"
+			}
+		},
+		{
+			"name": "5. Xóa barcode mapping",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/products/barcodes/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"barcodes",
+						"1"
+					]
+				},
+				"description": "Xóa barcode mapping có ID = 1"
+			}
+		},
+		{
+			"name": "6. Tạo sản phẩm không có barcode",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Pepsi\",\n  \"description\": \"Nước ngọt Pepsi 330ml\",\n  \"imageUrl\": \"https://example.com/pepsi.jpg\",\n  \"expirationDate\": \"2025-12-31\",\n  \"categoryId\": 1,\n  \"initialPrice\": 14000,\n  \"defaultUnitId\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				},
+				"description": "Tạo sản phẩm mới không có barcode (để so sánh)"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8085",
+			"type": "string"
+		}
+	]
+}

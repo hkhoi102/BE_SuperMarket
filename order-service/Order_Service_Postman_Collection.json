@@ -1,0 +1,423 @@
+{
+  "info": {
+    "name": "Order Service API Collection",
+    "description": "Collection để test Order Service APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Order Management",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderDetails\": [\n    {\n      \"productUnitId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productUnitId\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"promotionAppliedId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders by Customer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders?customerId=1&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "1"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders?status=PENDING&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"note\": \"Đã xác nhận đơn hàng\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "status"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/orders/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Details Management",
+      "item": [
+        {
+          "name": "Get Order Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/details",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "details"]
+            }
+          }
+        },
+        {
+          "name": "Add Product to Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productUnitId\": 3,\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/details",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "details"]
+            }
+          }
+        },
+        {
+          "name": "Update Order Detail Quantity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/details/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "details", "1"]
+            }
+          }
+        },
+        {
+          "name": "Remove Product from Order",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/details/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "details", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Return Order Management",
+      "item": [
+        {
+          "name": "Create Return Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": 1,\n  \"customerId\": 1,\n  \"reason\": \"Sản phẩm bị lỗi\",\n  \"returnDetails\": [\n    {\n      \"orderDetailId\": 1,\n      \"quantity\": 1\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/returns",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns"]
+            }
+          }
+        },
+        {
+          "name": "Get All Return Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/returns?page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Return Orders by Customer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/returns?customerId=1&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns"],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "1"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Return Orders by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/returns?status=REQUESTED&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "REQUESTED"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Return Order by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/returns/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1"]
+            }
+          }
+        },
+        {
+          "name": "Approve Return Order",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/returns/1/approve",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Reject Return Order",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/returns/1/reject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1", "reject"]
+            }
+          }
+        },
+        {
+          "name": "Complete Return Order",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/returns/1/complete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1", "complete"]
+            }
+          }
+        },
+        {
+          "name": "Update Return Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\",\n  \"adminNote\": \"Đã duyệt yêu cầu trả hàng\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/returns/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Return Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/returns/1/details",
+              "host": ["{{base_url}}"],
+              "path": ["api", "returns", "1", "details"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8088",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "Bearer YOUR_JWT_TOKEN_HERE",
+      "type": "string"
+    }
+  ]
+}
